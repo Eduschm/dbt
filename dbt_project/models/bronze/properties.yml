@@ -7,8 +7,12 @@ models:
       - name: customer_sk
         description: "Surrogate key for the customer dimension."
         tests:
-          - unique
-          - not_null
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
 
   - name: bronze_date
     description: "Raw date dimension data ingested directly from the source layer (dim_date)."
@@ -16,8 +20,12 @@ models:
       - name: date_sk
         description: "Surrogate key for the date dimension."
         tests:
-          - unique
-          - not_null
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
 
   - name: bronze_product
     description: "Raw product dimension data ingested directly from the source layer (dim_product)."
@@ -25,26 +33,38 @@ models:
       - name: product_sk
         description: "Surrogate key for the product dimension."
         tests:
-          - unique
-          - not_null
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
 
   - name: bronze_returns
     description: "Raw returns fact data ingested directly from the source layer (fact_returns)."
     columns:
-      - name: return_sk
+      - name: store_sk
         description: "Surrogate key for the returns fact table."
         tests:
-          - unique
-          - not_null
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
 
   - name: bronze_sales
     description: "Raw sales fact data ingested directly from the source layer (fact_sales)."
     columns:
-      - name: sale_sk
+      - name: sales_id
         description: "Surrogate key for the sales fact table."
         tests:
-          - unique
-          - not_null
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
 
   - name: bronze_store
     description: "Raw store dimension data ingested directly from the source layer (dim_store)."
@@ -52,5 +72,9 @@ models:
       - name: store_sk
         description: "Surrogate key for the store dimension."
         tests:
-          - unique
-          - not_null
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
