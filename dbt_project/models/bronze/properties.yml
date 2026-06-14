@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: bronze_customer
+    description: "Raw customer dimension data ingested directly from the source layer (dim_customer)."
+    columns:
+      - name: customer_sk
+        description: "Surrogate key for the customer dimension."
+        tests:
+          - unique
+          - not_null
+
+  - name: bronze_date
+    description: "Raw date dimension data ingested directly from the source layer (dim_date)."
+    columns:
+      - name: date_sk
+        description: "Surrogate key for the date dimension."
+        tests:
+          - unique
+          - not_null
+
+  - name: bronze_product
+    description: "Raw product dimension data ingested directly from the source layer (dim_product)."
+    columns:
+      - name: product_sk
+        description: "Surrogate key for the product dimension."
+        tests:
+          - unique
+          - not_null
+
+  - name: bronze_returns
+    description: "Raw returns fact data ingested directly from the source layer (fact_returns)."
+    columns:
+      - name: return_sk
+        description: "Surrogate key for the returns fact table."
+        tests:
+          - unique
+          - not_null
+
+  - name: bronze_sales
+    description: "Raw sales fact data ingested directly from the source layer (fact_sales)."
+    columns:
+      - name: sale_sk
+        description: "Surrogate key for the sales fact table."
+        tests:
+          - unique
+          - not_null
+
+  - name: bronze_store
+    description: "Raw store dimension data ingested directly from the source layer (dim_store)."
+    columns:
+      - name: store_sk
+        description: "Surrogate key for the store dimension."
+        tests:
+          - unique
+          - not_null
